@@ -1,9 +1,11 @@
-#requires -Version 5.1
+﻿#requires -Version 5.1
 # Claude Code statusline (Windows PowerShell 5.1 / PowerShell 7+)
 # Line 1: model | version | effort | total tokens | 7d usage   (each field its own color)
 # Line 2: ctx bar | usage bar + reset time   (two bars; reset = wall-clock time the 5h window resets)
 
 $ErrorActionPreference = 'SilentlyContinue'
+[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+[Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
 $Culture = [System.Globalization.CultureInfo]::InvariantCulture
 
 $raw = [Console]::In.ReadToEnd()
